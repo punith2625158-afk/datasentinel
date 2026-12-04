@@ -1,0 +1,9 @@
+{
+  "fault_trials": 30,
+  "score_alerts": 22,
+  "correct_replay_candidates": 22,
+  "correct_feature_alerts": 30,
+  "clean_trials": 10,
+  "clean_score_alerts": 0,
+  "clean_feature_alerts": 0
+}
