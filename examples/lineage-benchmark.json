@@ -1,0 +1,1108 @@
+{
+  "summary": {
+    "rows": 600,
+    "scenarios": 24,
+    "faulty": 18,
+    "clean": 6,
+    "marginal_exact": 0,
+    "lineage_exact": 18,
+    "old_replay_exact": 0,
+    "marginal_clean_alerts": 0,
+    "lineage_clean_alerts": 0
+  },
+  "records": [
+    {
+      "seed": 3101,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.027138962698115027,
+        "warehouse": 0.017252892870995813
+      },
+      "replay": {
+        "score_psi": 0.010703181563636961,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.0051075140062792485,
+            "min_gain": -0.0067631451006555775,
+            "max_gain": -0.0027477224282905915
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.000962381868508119,
+            "min_gain": -0.003027231683255801,
+            "max_gain": 0.0024306016896024716
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": -0.0021589912405867357,
+            "min_gain": -0.0054839288937132535,
+            "max_gain": 0.0035233725073077543
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3101,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.7206798140392237,
+        "warehouse": 0.017252892870995813
+      },
+      "replay": {
+        "score_psi": 0.05230436157883895,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.03649366600892274,
+            "min_gain": 0.034838034914546415,
+            "max_gain": 0.038853457586911395
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.01884967174932844,
+            "min_gain": 0.008020463560420722,
+            "max_gain": 0.04009134382160427
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.03944218877461526,
+            "min_gain": 0.03611725112148874,
+            "max_gain": 0.04512455252250974
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3101,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.027138962698115027,
+        "warehouse": 1.8489748461901423
+      },
+      "replay": {
+        "score_psi": 0.016725291205946968,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.00712644048392157,
+            "min_gain": -0.01655070330691347,
+            "max_gain": 0.0022452189944506974
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.005059727773801888,
+            "min_gain": 0.002994877959054206,
+            "max_gain": 0.008452711331912478
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.003863118401723271,
+            "min_gain": 0.0005381807485967532,
+            "max_gain": 0.00954548214961776
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3101,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.440777802909163,
+        "warehouse": 1.8416451347174767
+      },
+      "replay": {
+        "score_psi": 0.04218406258294347,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.03216585292215599,
+            "min_gain": 0.027181507133447528,
+            "max_gain": 0.03476270146035565
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.005677931407452822,
+            "min_gain": -0.005073600614885911,
+            "max_gain": 0.0120749024226855
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.029321889778719776,
+            "min_gain": 0.02599695212559326,
+            "max_gain": 0.035004253526614265
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3102,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.01267878597871992,
+        "warehouse": 0.016307833009462935
+      },
+      "replay": {
+        "score_psi": 0.018461981328348233,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.0011921038157436253,
+            "min_gain": -0.007181579879050864,
+            "max_gain": 0.008110868355986026
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.007974256817632783,
+            "min_gain": -0.01922886081517066,
+            "max_gain": -0.0014088737325168264
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.0011785837308711117,
+            "min_gain": -0.00873379246281196,
+            "max_gain": 0.01112333775187159
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3102,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.6015080944896014,
+        "warehouse": 0.016307833009462935
+      },
+      "replay": {
+        "score_psi": 0.05020542844376504,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.030551343299673184,
+            "min_gain": 0.024561867236365945,
+            "max_gain": 0.039854315471402835
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.015740312357261123,
+            "min_gain": 0.013342578283792227,
+            "max_gain": 0.019564942053649455
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.03292203084628792,
+            "min_gain": 0.02300965465260485,
+            "max_gain": 0.0428667848672884
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3102,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.01267878597871992,
+        "warehouse": 1.848954896598126
+      },
+      "replay": {
+        "score_psi": 0.0420308094233124,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.014931947304670777,
+            "min_gain": 0.0011241967032724967,
+            "max_gain": 0.025021783593000904
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.015594571277331387,
+            "min_gain": 0.004339967279793508,
+            "max_gain": 0.022159954362447342
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.024747411825835283,
+            "min_gain": 0.014835035632152209,
+            "max_gain": 0.03469216584683576
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3102,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.471807240721241,
+        "warehouse": 1.6694479491933591
+      },
+      "replay": {
+        "score_psi": 0.039712409908697975,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.020178507784219802,
+            "min_gain": 0.014448090748067452,
+            "max_gain": 0.027588865274473528
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.003995253668542316,
+            "min_gain": -0.012953336180839187,
+            "max_gain": 0.005482630714925427
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.022429012311220853,
+            "min_gain": 0.012516636117537783,
+            "max_gain": 0.03237376633222133
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3103,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.028956416050311788,
+        "warehouse": 0.052340293175328116
+      },
+      "replay": {
+        "score_psi": 0.01717970224867227,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.004486837712729129,
+            "min_gain": 0.0000574549234061833,
+            "max_gain": 0.011841030732343136
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.0024319149263340237,
+            "min_gain": -0.014190131895944681,
+            "max_gain": 0.013344941164745706
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.00376130597127829,
+            "min_gain": -0.0012825041948956173,
+            "max_gain": 0.010109524954994877
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3103,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.6284238092988748,
+        "warehouse": 0.052340293175328116
+      },
+      "replay": {
+        "score_psi": 0.02511686845186063,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.012424003915917489,
+            "min_gain": 0.007994621126594544,
+            "max_gain": 0.019778196935531497
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.00477740548257798,
+            "min_gain": -0.0015853411558682945,
+            "max_gain": 0.009457193614582082
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.011698472174466651,
+            "min_gain": 0.006654662008292744,
+            "max_gain": 0.018046691158183237
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3103,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.028956416050311788,
+        "warehouse": 1.8866960313018744
+      },
+      "replay": {
+        "score_psi": 0.00775243114515388,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.004353775117948995,
+            "min_gain": -0.013221600177413362,
+            "max_gain": 0.0003913610885811431
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.006995356177184366,
+            "min_gain": -0.02361740299946307,
+            "max_gain": 0.003917670061227317
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": -0.0056659651322400984,
+            "min_gain": -0.010709775298414007,
+            "max_gain": 0.000682253851476489
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3103,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.3523153624793185,
+        "warehouse": 1.8739128931169313
+      },
+      "replay": {
+        "score_psi": 0.039867497930516034,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.02010323027284751,
+            "min_gain": 0.00500233872482269,
+            "max_gain": 0.029699074793240507
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.011873837410688386,
+            "min_gain": 0.006009643520059414,
+            "max_gain": 0.022163709332341117
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.02644910165312206,
+            "min_gain": 0.02140529148694815,
+            "max_gain": 0.03279732063683864
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3104,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.006575766868160388,
+        "warehouse": 0.02381970239519859
+      },
+      "replay": {
+        "score_psi": 0.018519560245281855,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.0011964069136954885,
+            "min_gain": -0.00766997261678198,
+            "max_gain": 0.0036138392922633582
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.013990292068087662,
+            "min_gain": -0.021941979631282152,
+            "max_gain": -0.006157183433828484
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.0016330374020950926,
+            "min_gain": -0.002525768557544227,
+            "max_gain": 0.00660320248154744
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3104,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.774530828165008,
+        "warehouse": 0.02381970239519859
+      },
+      "replay": {
+        "score_psi": 0.055340975738766826,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.03562500857978948,
+            "min_gain": 0.02915144287670299,
+            "max_gain": 0.04043525478574833
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.01796395218994897,
+            "min_gain": 0.016814664596147534,
+            "max_gain": 0.019594517058597376
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.03845445289558006,
+            "min_gain": 0.03429564693594074,
+            "max_gain": 0.043424617975032415
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3104,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.006575766868160388,
+        "warehouse": 1.8695707565920308
+      },
+      "replay": {
+        "score_psi": 0.034585042881441416,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.011816641095265623,
+            "min_gain": 0.006069620138735191,
+            "max_gain": 0.019821815519982845
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.0020751905680718996,
+            "min_gain": -0.00587649699512259,
+            "max_gain": 0.009908299202331078
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.017698520038254655,
+            "min_gain": 0.013539714078615334,
+            "max_gain": 0.022668685117707
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3104,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.7111423535195263,
+        "warehouse": 1.6676644238897056
+      },
+      "replay": {
+        "score_psi": 0.06879478518674123,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.047087490864127744,
+            "min_gain": 0.0316626329466764,
+            "max_gain": 0.05839114967360069
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.02801810156603964,
+            "min_gain": 0.015099014096220824,
+            "max_gain": 0.03955039149491038
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.051908262343554466,
+            "min_gain": 0.047749456383915145,
+            "max_gain": 0.05687842742300682
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3105,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.026737982695079144,
+        "warehouse": 0.03952697415343188
+      },
+      "replay": {
+        "score_psi": 0.02259491139586201,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.001963315559141867,
+            "min_gain": 0.00029853541662527155,
+            "max_gain": 0.0032369228501800303
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.006059124457909775,
+            "min_gain": 0.00023253629784372037,
+            "max_gain": 0.013533865255693237
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.0042389686181758335,
+            "min_gain": 0.0011522823232202398,
+            "max_gain": 0.008834675227536738
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3105,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.424943245525627,
+        "warehouse": 0.03952697415343188
+      },
+      "replay": {
+        "score_psi": 0.02479282963268359,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.004161233795963447,
+            "min_gain": 0.0024964534469514,
+            "max_gain": 0.00543484108700161
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.0018831866056447238,
+            "min_gain": -0.012386003803133303,
+            "max_gain": 0.004924602328358597
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.006436886854997413,
+            "min_gain": 0.0033502005600418196,
+            "max_gain": 0.011032593464358318
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3105,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.026737982695079144,
+        "warehouse": 1.7634562752559633
+      },
+      "replay": {
+        "score_psi": 0.023392665308316424,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": -0.0044744565203024035,
+            "min_gain": -0.013268869143286125,
+            "max_gain": 0.00697133504680118
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.006856878370364191,
+            "min_gain": 0.0010302902102981362,
+            "max_gain": 0.014331619168147652
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.005036722530630249,
+            "min_gain": 0.0019500362356746556,
+            "max_gain": 0.009632429139991154
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3105,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.5739971021227728,
+        "warehouse": 1.654817676627343
+      },
+      "replay": {
+        "score_psi": 0.04366746171835559,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.03364718351597113,
+            "min_gain": 0.03217950818102585,
+            "max_gain": 0.035452837451482394
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.004234066029920533,
+            "min_gain": 0.0016132920834565148,
+            "max_gain": 0.008653999370456592
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.02531151894066941,
+            "min_gain": 0.02222483264571382,
+            "max_gain": 0.029907225550030316
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3106,
+      "scenario": "clean",
+      "expected": [],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [],
+      "conditional": {
+        "carrier": 0.016613206852765326,
+        "warehouse": 0.00873411931354212
+      },
+      "replay": {
+        "score_psi": 0.01717498201421198,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.006819803194103348,
+            "min_gain": 0.002723861908544718,
+            "max_gain": 0.009663265157750501
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.0032253528027928473,
+            "min_gain": -0.003970456140543897,
+            "max_gain": 0.008150359100684132
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.0026478330466857634,
+            "min_gain": -0.012408273662640985,
+            "max_gain": 0.013282534144101566
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3106,
+      "scenario": "carrier",
+      "expected": [
+        "carrier"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier"
+      ],
+      "conditional": {
+        "carrier": 2.652328418041476,
+        "warehouse": 0.00873411931354212
+      },
+      "replay": {
+        "score_psi": 0.024304071315875933,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.0139488924957673,
+            "min_gain": 0.00985295121020867,
+            "max_gain": 0.016792354459414453
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": -0.012010137684582747,
+            "min_gain": -0.02272745091143489,
+            "max_gain": -0.005628980524257258
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.009776922348349716,
+            "min_gain": -0.005279184360977032,
+            "max_gain": 0.02041162344576552
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3106,
+      "scenario": "warehouse",
+      "expected": [
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 0.016613206852765326,
+        "warehouse": 1.926018122740747
+      },
+      "replay": {
+        "score_psi": 0.02451536626482117,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.011796172751489531,
+            "min_gain": 0.009493238065213426,
+            "max_gain": 0.015154162554000943
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.010565737053402037,
+            "min_gain": 0.0033699281100652914,
+            "max_gain": 0.01549074335129332
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.009988217297294951,
+            "min_gain": -0.005067889412031797,
+            "max_gain": 0.020622918394710754
+          }
+        ]
+      }
+    },
+    {
+      "seed": 3106,
+      "scenario": "both",
+      "expected": [
+        "carrier",
+        "warehouse"
+      ],
+      "baseline": [],
+      "old_replay": null,
+      "lineage": [
+        "carrier",
+        "warehouse"
+      ],
+      "conditional": {
+        "carrier": 2.4522034229443066,
+        "warehouse": 1.8181655890568758
+      },
+      "replay": {
+        "score_psi": 0.05601643679765355,
+        "subsets": [
+          {
+            "sources": [
+              "carrier"
+            ],
+            "mean_gain": 0.03657512173100016,
+            "min_gain": 0.03447529505358207,
+            "max_gain": 0.03854780457338757
+          },
+          {
+            "sources": [
+              "warehouse"
+            ],
+            "mean_gain": 0.021119987505442497,
+            "min_gain": 0.015998802925905782,
+            "max_gain": 0.026566483618379974
+          },
+          {
+            "sources": [
+              "carrier",
+              "warehouse"
+            ],
+            "mean_gain": 0.041489287830127335,
+            "min_gain": 0.026433181120800585,
+            "max_gain": 0.052123988927543136
+          }
+        ]
+      }
+    }
+  ],
+  "method": "Paired clean/fault feeds use the same underlying rows; within-region whole-source permutations preserve marginal distributions while disrupting cross-source relationships. Explicit lineage contracts are known to the simulator; not a generic causality benchmark."
+}
