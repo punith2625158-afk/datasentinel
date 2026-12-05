@@ -1,6 +1,7 @@
 """Deterministic synthetic feeds, transactional ETL and source-level replay diagnostics."""
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -39,7 +40,14 @@ class Store:
             CREATE TABLE IF NOT EXISTS silver(batch TEXT, order_id TEXT, payload TEXT, PRIMARY KEY(batch,order_id));
             CREATE TABLE IF NOT EXISTS gold(batch TEXT, order_id TEXT, score REAL, PRIMARY KEY(batch,order_id));
             CREATE TABLE IF NOT EXISTS reports(batch TEXT PRIMARY KEY, payload TEXT NOT NULL);''')
-    def connect(self): return sqlite3.connect(self.path,timeout=20)
+    @contextmanager
+    def connect(self):
+        c=sqlite3.connect(self.path,timeout=20)
+        try:
+            with c:
+                yield c
+        finally:
+            c.close()
     def ingest(self,batch,feeds):
         import hashlib
         if set(feeds)!=set(SOURCES)|{'labels'}: raise ValueError('missing or unexpected source')
@@ -84,21 +92,39 @@ class Store:
         rows=c.execute('SELECT payload FROM silver WHERE batch=? ORDER BY order_id',(batch,)).fetchall()
         return pd.DataFrame([json.loads(r[0]) for r in rows],columns=['order_id','region']+FEATURES+['late'])
     def publish(self,batch,df,scores,report):
+        ids=list(df.order_id); scores=np.asarray(scores,dtype=float)
+        if scores.shape != (len(ids),) or not np.isfinite(scores).all() or ((scores<0)|(scores>1)).any():
+            raise ValueError("one finite probability in [0,1] required per order")
+        if len(set(ids))!=len(ids): raise ValueError("duplicate gold order IDs")
+        encoded=json.dumps(report,allow_nan=False)
         with self.connect() as c:
+            c.execute("BEGIN IMMEDIATE")
+            expected={r[0] for r in c.execute("SELECT order_id FROM silver WHERE batch=?",(batch,))}
+            if not c.execute("SELECT 1 FROM batches WHERE id=?",(batch,)).fetchone() or set(ids)!=expected:
+                raise ValueError("gold IDs must exactly match an ingested silver batch")
             c.execute('DELETE FROM gold WHERE batch=?',(batch,))
-            c.executemany('INSERT INTO gold VALUES(?,?,?)',[(batch,i,float(s)) for i,s in zip(df.order_id,scores)])
-            c.execute('INSERT OR REPLACE INTO reports VALUES(?,?)',(batch,json.dumps(report,allow_nan=False)))
+            c.executemany('INSERT INTO gold VALUES(?,?,?)',[(batch,i,float(s)) for i,s in zip(ids,scores)])
+            c.execute('INSERT OR REPLACE INTO reports VALUES(?,?)',(batch,encoded))
 
 def psi(ref,cur):
+    ref=np.asarray(ref,dtype=float); cur=np.asarray(cur,dtype=float)
+    if ref.ndim!=1 or cur.ndim!=1 or not ref.size or not cur.size or not np.isfinite(ref).all() or not np.isfinite(cur).all():
+        raise ValueError("PSI requires nonempty finite one-dimensional samples")
+    unique=np.unique(ref)
+    if unique.size<=2:
+        a=np.array([np.count_nonzero(ref==v) for v in unique]+[0],dtype=float)+.5
+        b=np.array([np.count_nonzero(cur==v) for v in unique]+[np.count_nonzero(~np.isin(cur,unique))],dtype=float)+.5
+        a/=a.sum(); b/=b.sum(); return float(np.sum((b-a)*np.log(b/a)))
     edges=np.unique(np.quantile(ref,np.linspace(0,1,11)))
-    if len(edges)<2: return 0.0 if np.allclose(cur,ref[0]) else 1.0
+    if len(edges)<3:
+        edges=np.array([-np.inf,np.median(ref),np.inf])
     edges[0]=-np.inf; edges[-1]=np.inf
     a=np.histogram(ref,edges)[0].astype(float)+.5; b=np.histogram(cur,edges)[0].astype(float)+.5
     a/=a.sum(); b/=b.sum(); return float(np.sum((b-a)*np.log(b/a)))
 
 def diagnose(model,reference,current,seed=42,repeats=7):
     """Replay each source using region-matched historical rows; not causal proof."""
-    if reference.empty or current.empty: raise ValueError('empty batch')
+    if reference.empty or current.empty or type(repeats) is not int or repeats<1: raise ValueError('nonempty batches and positive repeats required')
     base=model.predict_proba(reference[FEATURES])[:,1]; actual=model.predict_proba(current[FEATURES])[:,1]
     drift=psi(base,actual)
     ranking=[]
