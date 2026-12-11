@@ -48,11 +48,18 @@ class Store:
                 yield c
         finally:
             c.close()
-    def ingest(self,batch,feeds):
+    def ingest(self,batch,feeds,*,require_labels=True):
         import hashlib
-        if set(feeds)!=set(SOURCES)|{'labels'}: raise ValueError('missing or unexpected source')
-        raw={s:json.loads(f.to_json(orient='records')) for s,f in feeds.items()}
-        fingerprint=hashlib.sha256(json.dumps(raw,sort_keys=True,allow_nan=False).encode()).hexdigest()
+        if type(require_labels) is not bool: raise ValueError('require_labels must be boolean')
+        if not isinstance(batch,str) or not batch.strip(): raise ValueError('nonblank batch ID required')
+        allowed=set(SOURCES)|{'labels'}
+        if not set(SOURCES)<=set(feeds)<=allowed or (require_labels and 'labels' not in feeds):
+            raise ValueError('missing or unexpected source')
+        raw={s:json.loads(f.to_json(orient='records',double_precision=15)) for s,f in feeds.items()}
+        # Preserve the existing fingerprint format for labeled historical batches only.
+        if require_labels:
+            raw={s:json.loads(f.to_json(orient='records')) for s,f in feeds.items()}
+        fingerprint=hashlib.sha256(json.dumps(raw if require_labels else {'mode':'prediction','feeds':raw},sort_keys=True,allow_nan=False).encode()).hexdigest()
         with self.connect() as c:
             c.execute('BEGIN IMMEDIATE')
             old=c.execute('SELECT fingerprint FROM batches WHERE id=?',(batch,)).fetchone()
@@ -81,8 +88,12 @@ class Store:
                     else: seen.add(oid); accepted.append({k:row[k] for k in required})
                 clean[source]=pd.DataFrame(accepted,columns=required)
             merged=clean['orders']
-            for source in ('carrier','warehouse','labels'): merged=merged.merge(clean[source],on='order_id',how='inner',validate='one_to_one')
-            all_ids=set().union(*(set(f.order_id) for f in clean.values())); joined=set(merged.order_id)
+            for source in ('carrier','warehouse'): merged=merged.merge(clean[source],on='order_id',how='inner',validate='one_to_one')
+            if 'labels' in clean:
+                merged=merged.merge(clean['labels'],on='order_id',how='inner' if require_labels else 'left',validate='one_to_one')
+            else:
+                merged['late']=np.nan
+            all_ids=set().union(*(set(f.order_id) for s,f in clean.items() if require_labels or s!='labels')); joined=set(merged.order_id)
             for oid in sorted(all_ids-joined): c.execute('INSERT INTO quarantine VALUES(?,?,?,?,?)',(batch,'join',-1,'incomplete source coverage',json.dumps({'order_id':oid})))
             c.executemany('INSERT INTO silver VALUES(?,?,?)',[(batch,r['order_id'],json.dumps(r,sort_keys=True)) for r in json.loads(merged.to_json(orient='records'))])
             return merged.sort_values('order_id').reset_index(drop=True)
@@ -142,7 +153,9 @@ def diagnose(model,reference,current,seed=42,repeats=7):
     ranking.sort(key=lambda x:(-x['mean_reduction'],x['source']))
     feature_alerts=[x['source'] for x in ranking if max(x['feature_psi'].values())>=.2]
     alert=drift>=.2
-    return actual,dict(score_psi=drift,alert=bool(alert),feature_alerts=feature_alerts,candidate_source=ranking[0]['source'] if alert and ranking[0]['min_reduction']>0 else None,ranking=ranking,seed=seed,replays=repeats,auc=float(roc_auc_score(current.late,actual)) if current.late.nunique()>1 else None,brier=float(brier_score_loss(current.late,actual)))
+    labeled=current.late.notna().to_numpy()
+    labels=current.loc[labeled,'late']
+    return actual,dict(labeled_rows=int(labeled.sum()),score_psi=drift,alert=bool(alert),feature_alerts=feature_alerts,candidate_source=ranking[0]['source'] if alert and ranking[0]['min_reduction']>0 else None,ranking=ranking,seed=seed,replays=repeats,auc=float(roc_auc_score(labels,actual[labeled])) if labels.nunique()>1 else None,brier=float(brier_score_loss(labels,actual[labeled])) if labeled.any() else None)
 
 def run_demo(path,seed=100,n=1000):
     store=Store(path)
