@@ -6,6 +6,10 @@ A reproducible, local-first data pipeline for late-delivery prediction, data con
 
 [Architecture](#architecture) · [Quick start](#run-locally) · [Methods](#methods) · [Benchmarks](#measured-results) · [Roadmap](#roadmap)
 
+## FraudLens ML
+
+A separate [fraud-review project](docs/fraudlens.md) uses chronological validation, three candidate methods, equal reviewer capacity and a replay-safe human queue. It reports when ML does **not** reliably beat tuned rules. Synthetic data only.
+
 ## Architecture
 
 ```mermaid

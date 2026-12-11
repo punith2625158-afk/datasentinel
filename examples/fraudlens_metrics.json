@@ -1,0 +1,389 @@
+{
+  "synthetic_only": true,
+  "trials": [
+    {
+      "seed": 41,
+      "daily_capacity": 12,
+      "selected_on_validation": "rules",
+      "rule_selected_on_validation": "risk_flags",
+      "validation": {
+        "rules": {
+          "alerted": 228,
+          "frauds": 53,
+          "caught": 18,
+          "rows": 6840,
+          "precision_at_budget": 0.078947,
+          "recall_at_budget": 0.339623,
+          "average_precision": 0.212692,
+          "legitimate_bulk_flagged": 6
+        },
+        "linear": {
+          "alerted": 228,
+          "frauds": 53,
+          "caught": 16,
+          "rows": 6840,
+          "precision_at_budget": 0.070175,
+          "recall_at_budget": 0.301887,
+          "average_precision": 0.204326,
+          "legitimate_bulk_flagged": 6,
+          "brier": 0.007195
+        },
+        "trees": {
+          "alerted": 228,
+          "frauds": 53,
+          "caught": 13,
+          "rows": 6840,
+          "precision_at_budget": 0.057018,
+          "recall_at_budget": 0.245283,
+          "average_precision": 0.172871,
+          "legitimate_bulk_flagged": 0,
+          "brier": 0.006965
+        }
+      },
+      "holdouts": {
+        "stable": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 64,
+              "caught": 16,
+              "rows": 7560,
+              "precision_at_budget": 0.063492,
+              "recall_at_budget": 0.25,
+              "average_precision": 0.06061,
+              "legitimate_bulk_flagged": 2
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 64,
+              "caught": 16,
+              "rows": 7560,
+              "precision_at_budget": 0.063492,
+              "recall_at_budget": 0.25,
+              "average_precision": 0.059895,
+              "legitimate_bulk_flagged": 3,
+              "brier": 0.008183
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 64,
+              "caught": 12,
+              "rows": 7560,
+              "precision_at_budget": 0.047619,
+              "recall_at_budget": 0.1875,
+              "average_precision": 0.044919,
+              "legitimate_bulk_flagged": 0,
+              "brier": 0.008621
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.0,
+            "day_bootstrap_95pct": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "shift": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 76,
+              "caught": 31,
+              "rows": 7560,
+              "precision_at_budget": 0.123016,
+              "recall_at_budget": 0.407895,
+              "average_precision": 0.262977,
+              "legitimate_bulk_flagged": 10
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 76,
+              "caught": 34,
+              "rows": 7560,
+              "precision_at_budget": 0.134921,
+              "recall_at_budget": 0.447368,
+              "average_precision": 0.260159,
+              "legitimate_bulk_flagged": 11,
+              "brier": 0.008839
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 76,
+              "caught": 28,
+              "rows": 7560,
+              "precision_at_budget": 0.111111,
+              "recall_at_budget": 0.368421,
+              "average_precision": 0.238623,
+              "legitimate_bulk_flagged": 0,
+              "brier": 0.008808
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.0,
+            "day_bootstrap_95pct": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "daily_capacity": 12,
+      "selected_on_validation": "rules",
+      "rule_selected_on_validation": "risk_flags",
+      "validation": {
+        "rules": {
+          "alerted": 228,
+          "frauds": 51,
+          "caught": 14,
+          "rows": 6840,
+          "precision_at_budget": 0.061404,
+          "recall_at_budget": 0.27451,
+          "average_precision": 0.132572,
+          "legitimate_bulk_flagged": 4
+        },
+        "linear": {
+          "alerted": 228,
+          "frauds": 51,
+          "caught": 13,
+          "rows": 6840,
+          "precision_at_budget": 0.057018,
+          "recall_at_budget": 0.254902,
+          "average_precision": 0.08959,
+          "legitimate_bulk_flagged": 5,
+          "brier": 0.007273
+        },
+        "trees": {
+          "alerted": 228,
+          "frauds": 51,
+          "caught": 9,
+          "rows": 6840,
+          "precision_at_budget": 0.039474,
+          "recall_at_budget": 0.176471,
+          "average_precision": 0.053326,
+          "legitimate_bulk_flagged": 0,
+          "brier": 0.007388
+        }
+      },
+      "holdouts": {
+        "stable": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 61,
+              "caught": 27,
+              "rows": 7560,
+              "precision_at_budget": 0.107143,
+              "recall_at_budget": 0.442623,
+              "average_precision": 0.176612,
+              "legitimate_bulk_flagged": 2
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 61,
+              "caught": 21,
+              "rows": 7560,
+              "precision_at_budget": 0.083333,
+              "recall_at_budget": 0.344262,
+              "average_precision": 0.09749,
+              "legitimate_bulk_flagged": 2,
+              "brier": 0.007823
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 61,
+              "caught": 18,
+              "rows": 7560,
+              "precision_at_budget": 0.071429,
+              "recall_at_budget": 0.295082,
+              "average_precision": 0.081952,
+              "legitimate_bulk_flagged": 0,
+              "brier": 0.007809
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.0,
+            "day_bootstrap_95pct": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "shift": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 86,
+              "caught": 31,
+              "rows": 7560,
+              "precision_at_budget": 0.123016,
+              "recall_at_budget": 0.360465,
+              "average_precision": 0.275767,
+              "legitimate_bulk_flagged": 6
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 86,
+              "caught": 35,
+              "rows": 7560,
+              "precision_at_budget": 0.138889,
+              "recall_at_budget": 0.406977,
+              "average_precision": 0.156123,
+              "legitimate_bulk_flagged": 3,
+              "brier": 0.010819
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 86,
+              "caught": 29,
+              "rows": 7560,
+              "precision_at_budget": 0.115079,
+              "recall_at_budget": 0.337209,
+              "average_precision": 0.15886,
+              "legitimate_bulk_flagged": 0,
+              "brier": 0.010475
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.0,
+            "day_bootstrap_95pct": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "daily_capacity": 12,
+      "selected_on_validation": "linear",
+      "rule_selected_on_validation": "risk_flags",
+      "validation": {
+        "rules": {
+          "alerted": 228,
+          "frauds": 57,
+          "caught": 18,
+          "rows": 6840,
+          "precision_at_budget": 0.078947,
+          "recall_at_budget": 0.315789,
+          "average_precision": 0.110752,
+          "legitimate_bulk_flagged": 4
+        },
+        "linear": {
+          "alerted": 228,
+          "frauds": 57,
+          "caught": 19,
+          "rows": 6840,
+          "precision_at_budget": 0.083333,
+          "recall_at_budget": 0.333333,
+          "average_precision": 0.084954,
+          "legitimate_bulk_flagged": 3,
+          "brier": 0.007891
+        },
+        "trees": {
+          "alerted": 228,
+          "frauds": 57,
+          "caught": 14,
+          "rows": 6840,
+          "precision_at_budget": 0.061404,
+          "recall_at_budget": 0.245614,
+          "average_precision": 0.11268,
+          "legitimate_bulk_flagged": 1,
+          "brier": 0.007873
+        }
+      },
+      "holdouts": {
+        "stable": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 59,
+              "caught": 22,
+              "rows": 7560,
+              "precision_at_budget": 0.087302,
+              "recall_at_budget": 0.372881,
+              "average_precision": 0.157637,
+              "legitimate_bulk_flagged": 8
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 59,
+              "caught": 24,
+              "rows": 7560,
+              "precision_at_budget": 0.095238,
+              "recall_at_budget": 0.40678,
+              "average_precision": 0.133987,
+              "legitimate_bulk_flagged": 7,
+              "brier": 0.007306
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 59,
+              "caught": 15,
+              "rows": 7560,
+              "precision_at_budget": 0.059524,
+              "recall_at_budget": 0.254237,
+              "average_precision": 0.09977,
+              "legitimate_bulk_flagged": 1,
+              "brier": 0.007606
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.033898,
+            "day_bootstrap_95pct": [
+              -0.030769,
+              0.105263
+            ]
+          }
+        },
+        "shift": {
+          "models": {
+            "rules": {
+              "alerted": 252,
+              "frauds": 85,
+              "caught": 34,
+              "rows": 7560,
+              "precision_at_budget": 0.134921,
+              "recall_at_budget": 0.4,
+              "average_precision": 0.321443,
+              "legitimate_bulk_flagged": 6
+            },
+            "linear": {
+              "alerted": 252,
+              "frauds": 85,
+              "caught": 37,
+              "rows": 7560,
+              "precision_at_budget": 0.146825,
+              "recall_at_budget": 0.435294,
+              "average_precision": 0.334818,
+              "legitimate_bulk_flagged": 3,
+              "brier": 0.009757
+            },
+            "trees": {
+              "alerted": 252,
+              "frauds": 85,
+              "caught": 32,
+              "rows": 7560,
+              "precision_at_budget": 0.126984,
+              "recall_at_budget": 0.376471,
+              "average_precision": 0.225267,
+              "legitimate_bulk_flagged": 0,
+              "brier": 0.009779
+            }
+          },
+          "champion_vs_rules": {
+            "delta": 0.035294,
+            "day_bootstrap_95pct": [
+              -0.041678,
+              0.107143
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
