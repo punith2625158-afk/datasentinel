@@ -114,3 +114,7 @@ Related work: causal distribution-change attribution and conditional mechanisms 
 - PSI handles binary and constant reference distributions separately and rejects empty/nonfinite inputs. A positive replay count is required.
 - SQLite connections are closed deterministically.
 - Five new regression cases passed; the patched local package passed 14 tests in total. Historical benchmark data is retained and has not been rerun for this patch. The revised low-cardinality PSI uses pseudocount smoothing and is not a calibrated hypothesis test.
+
+## Prediction-time ingestion
+
+The default `Store.ingest(batch, feeds)` retains strict offline training behavior. For inference without outcomes, call `Store.ingest(batch, feeds, require_labels=False)` with orders, carrier and warehouse feeds, optionally including a partial labels feed. Predictions and drift diagnostics cover all fully joined feature records. AUC and Brier are evaluated only on available labels; unavailable metrics are null and displayed as N/A. Coverage is reported as labeled_rows. Missing outcomes are not negative examples. Prediction-mode batch IDs cannot be reused as offline training batch IDs. This is not yet delayed-label backfill or a production feature store: new labels require a separate batch/version, and partial-label metrics may be selection biased.
