@@ -17,6 +17,10 @@ def test_unlabeled_prediction(tmp_path):
     model=HistGradientBoostingClassifier(max_iter=10,random_state=1).fit(train[FEATURES],train.late)
     scores,report=diagnose(model,reference,current,repeats=1)
     assert report['labeled_rows']==0 and report['auc'] is None and report['brier'] is None
+    from datasentinel.report import render
+    report['rows']=len(current)
+    assert 'Labeled: 0' in render({'prediction':report})
+    assert 'Brier: N/A' in render({'prediction':report})
     store.publish('prediction',current,scores,report)
     assert len(scores)==80 and np.isfinite(scores).all()
 
