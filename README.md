@@ -26,3 +26,8 @@ See BENCHMARK.md for measured results. Six tests passed locally. Three bundled r
 
 ## Limitations
 Fixed audit pools only; not a future-distribution guarantee. No claim of confirmed novelty, publication acceptance or production readiness. The candidate models and groups must remain fixed during the audit. Small pools and overlapping splits are not independent datasets. Stronger active selection baselines, independently preregistered thresholds, larger datasets, confidence-sequence comparisons, and scalability under more groups/candidates remain open.
+
+
+## Product prototype (v3)
+
+A local FastAPI audit service separates label acquisition from the audit pool. It provides individual model decisions, confidence intervals, input validation and budget limits. See [product integration guide](docs/PRODUCT.md) for setup, API contracts, demo and limitations. Run `python -m pip install -r requirements-api.txt`, `python -m unittest -v`, and `python demo_api.py`. This is a local engineering prototype, not a production-ready SaaS service.

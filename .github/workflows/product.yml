@@ -1,0 +1,29 @@
+name: Product API and presentation
+on:
+  push:
+    branches: [repairlens-x]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-api.txt python-pptx==1.0.2
+      - run: python -m unittest -v
+      - run: python demo_api.py > api_demo.json
+      - run: python docs/build_presentation.py RepairLens_X_Company.pptx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repairlens-product-demo
+          path: |
+            api_demo.json
+            RepairLens_X_Company.pptx
