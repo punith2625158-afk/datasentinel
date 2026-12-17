@@ -31,3 +31,8 @@ Fixed audit pools only; not a future-distribution guarantee. No claim of confirm
 ## Product prototype (v3)
 
 A local FastAPI audit service separates label acquisition from the audit pool. It provides individual model decisions, confidence intervals, input validation and budget limits. See [product integration guide](docs/PRODUCT.md) for setup, API contracts, demo and limitations. Run `python -m pip install -r requirements-api.txt`, `python -m unittest -v`, and `python demo_api.py`. This is a local engineering prototype, not a production-ready SaaS service.
+
+
+## Persistent console (v4)
+
+Run the authenticated single-operator web console with SQLite persistence and exportable evidence. See [console setup and limitations](docs/CONSOLE.md). The legacy v3 API remains for reproducible research. The new service is not suitable for unrestricted public deployment.

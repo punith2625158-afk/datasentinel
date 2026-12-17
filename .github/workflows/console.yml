@@ -1,0 +1,30 @@
+name: Persistent audit console
+on:
+  push:
+    branches: [repairlens-x]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-api.txt
+      - run: python -m unittest -v
+      - run: node --check web/app.js
+      - run: docker build -t repairlens-x:ci .
+      - name: Container smoke test
+        run: |
+          docker run -d --name repairlens -e REPAIRLENS_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')" -p 127.0.0.1:8000:8000 repairlens-x:ci
+          trap 'docker logs repairlens; docker rm -f repairlens' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
+          curl --fail http://127.0.0.1:8000/
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/audits)" = 401

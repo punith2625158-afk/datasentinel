@@ -3,4 +3,7 @@
 !requirements-api.txt
 !experiment.py
 !audit_service.py
+!product_service.py
+!web/
+!web/**
 !Dockerfile
