@@ -1,0 +1,27 @@
+name: RepairLens statistical tests
+on:
+  push:
+    branches: [repairlens-x, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python multi_dataset.py --trials 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exploratory-smoke-results
+          path: multi_results.json

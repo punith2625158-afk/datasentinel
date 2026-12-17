@@ -1,5 +1,6 @@
-data/
 __pycache__/
-.pytest_cache/
+*.py[cod]
 .venv/
-*.pyc
+.ipynb_checkpoints/
+results.json
+multi_results.json
